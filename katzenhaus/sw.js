@@ -1,0 +1,4 @@
+const C='katzenhaus-v1',F=["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "img/bad.svg", "img/garten.svg", "img/kinder.svg", "img/klo.svg", "img/klo_voll.svg", "img/kueche.svg", "img/traum.svg", "img/w_eule.webp", "img/w_frettchen2.webp", "img/w_hummel.webp", "img/w_panda.webp", "img/wanne.svg"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('katzenhaus-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const x=r.clone();caches.open(C).then(c=>c.put(e.request,x))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true})))});
